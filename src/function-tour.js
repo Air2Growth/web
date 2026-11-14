@@ -1,3 +1,4 @@
+import { trackEvent } from "./analytics.js";
 import { gsap } from "gsap";
 import { message } from "./messages.ts";
 
@@ -298,6 +299,7 @@ export function initFunctionTour(root) {
     const refocus = document.activeElement === toggle || document.activeElement === next || document.activeElement === begin;
     timeline?.pause();
     setState("complete");
+    trackEvent("tour-complete", { mode: reduceMotion ? "still" : "animation" });
     timeline?.progress(1, true);
     renderFrame(TOUR_DURATION);
     hint.textContent = message("The animation is complete. Take your time with the final view.");

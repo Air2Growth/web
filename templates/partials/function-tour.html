@@ -51,7 +51,7 @@
       </div>
     </div>
     <div class="tour-stage" data-tour-stage>
-      <button class="tour-stage-play tour-button tour-button-primary" type="button" data-tour-begin data-tour-replay disabled aria-label="Animation starten"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z" fill="currentColor"/></svg><span data-tour-play-label>Animation starten</span></button>
+      <button class="tour-stage-play tour-button tour-button-primary" type="button" data-tour-begin data-tour-replay disabled aria-label="Animation starten" data-umami-event="tour-stage-control"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z" fill="currentColor"/></svg><span data-tour-play-label>Animation starten</span></button>
       <div class="tour-art" data-tour-art>
         <!-- @include function-illustration -->
       </div>
@@ -62,11 +62,11 @@
       <div class="tour-controls" data-tour-controls hidden aria-label="Toursteuerung" tabindex="-1">
         <div class="tour-progress"><div class="tour-progress-track" role="progressbar" aria-label="Tourfortschritt" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" data-tour-progress><span data-progress-fill></span></div><span class="tour-time" data-tour-time></span></div>
         <div class="tour-control-buttons">
-          <button class="tour-button tour-button-primary" type="button" data-tour-toggle>Pause</button>
-          <button class="tour-button tour-button-primary" type="button" data-tour-replay hidden>Wiederholen</button>
-          <button class="tour-button tour-button-quiet" type="button" data-tour-previous hidden>Zurück</button>
-          <button class="tour-button tour-button-primary" type="button" data-tour-next hidden>Weiter</button>
-          <button class="tour-button tour-button-quiet" type="button" data-tour-exit>Tour beenden</button>
+          <button class="tour-button tour-button-primary" type="button" data-tour-toggle data-umami-event="tour-playback-toggle">Pause</button>
+          <button class="tour-button tour-button-primary" type="button" data-tour-replay hidden data-umami-event="tour-replay">Wiederholen</button>
+          <button class="tour-button tour-button-quiet" type="button" data-tour-previous hidden data-umami-event="tour-previous">Zurück</button>
+          <button class="tour-button tour-button-primary" type="button" data-tour-next hidden data-umami-event="tour-next">Weiter</button>
+          <button class="tour-button tour-button-quiet" type="button" data-tour-exit data-umami-event="tour-exit">Tour beenden</button>
           <a class="tour-text-link tour-skip" href="#journey-explained" data-tour-skip>Tour überspringen</a>
         </div>
       </div>
@@ -135,7 +135,7 @@
       <p>Wasser und Nährstoffe sind bereits in der Kultur vorhanden. Das System gewinnt CO₂ aus der Umgebungsluft und führt es den Mikroalgen zu. Mit integrierter UV-Beleuchtung wachsen die Algen; aus der geernteten Biomasse soll Flüssigdünger für Pflanzen entstehen.</p>
       <p class="tour-explanation-note">Air2Growth befindet sich in der Entwicklung. Die Darstellung ist schematisch und beschleunigt den biologischen Prozess; sie zeigt keine reale Wachstumsdauer.</p>
       <details class="tour-service">
-        <summary>Was ist für Bedienung und Service geplant?</summary>
+        <summary data-umami-event="disclosure-toggle" data-umami-event-section="tour-service">Was ist für Bedienung und Service geplant?</summary>
         <p>Ein Touchscreen soll Betriebsstatus und Füllstände zeigen. Für den Service ist die Übermittlung von Maschinenzuständen und Fehlercodes vorgesehen. Weitere private Informationen vom Standort sollen dabei nicht erfasst werden. Die genaue Umsetzung wird während der Entwicklung geprüft.</p>
         <aside class="tour-privacy" data-tour-privacy hidden><p><strong>Maschinenüberwachung</strong><span>Nur Maschinenzustände. Keine privaten Informationen.</span></p></aside>
       </details>

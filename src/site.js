@@ -1,7 +1,7 @@
 import { message } from './messages.ts';
 import { scheduleHeroVideo } from './hero-loading.js';
 
-/* Air2Growth — kleine Verhaltensschicht (kein Tracking, kein Versand).
+/* Air2Growth — kleine Verhaltensschicht für Navigation und Medien.
    - Mobiles Menü: schließt per Link-Klick und Escape.
    - htmx: Server-Fehlfragmente (4xx/5xx) in der Statusregion zeigen.
    - Hero-Hintergrundvideo: Double-Buffer-Playlist (4 Clips, Endlosschleife).

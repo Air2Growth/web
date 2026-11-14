@@ -3,8 +3,8 @@
         <div class="supporters-heading-row">
             <div><h2 id="supporters-heading">Ausgezeichnet, gefördert und begleitet von</h2><p id="supporters-hint">Alle Organisationen durch Wischen oder Scrollen entdecken.</p></div>
             <div data-supporter-controls hidden>
-                <button data-supporter-previous type="button" aria-label="Vorherige Unterstützer anzeigen" aria-controls="supporter-logos" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
-                <button data-supporter-next type="button" aria-label="Nächste Unterstützer anzeigen" aria-controls="supporter-logos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+                <button data-supporter-previous type="button" aria-label="Vorherige Unterstützer anzeigen" aria-controls="supporter-logos" disabled data-umami-event="supporters-previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+                <button data-supporter-next type="button" aria-label="Nächste Unterstützer anzeigen" aria-controls="supporter-logos" data-umami-event="supporters-next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
             </div>
         </div>
         <div id="supporter-logos" data-logo-viewport role="region" tabindex="0" aria-labelledby="supporters-heading" aria-describedby="supporters-hint">
@@ -17,7 +17,7 @@
             </ul>
         </div>
         <details class="supporter-sources">
-            <summary>Logoquellen</summary>
+            <summary data-umami-event="disclosure-toggle" data-umami-event-section="supporter-sources">Logoquellen</summary>
             <p>Die Logos stammen von den verlinkten Organisationen und werden in ihren Originalfarben gezeigt.</p>
             <a href="https://www.jugend-gruendet.de/presse">Quelle der JUGEND GRÜNDET-Grafik: JUGEND GRÜNDET.</a>
         </details>
