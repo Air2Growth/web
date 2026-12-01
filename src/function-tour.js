@@ -1,36 +1,28 @@
 import { trackEvent } from "./analytics.js";
 import { gsap } from "gsap";
 import { message } from "./messages.ts";
+import * as film from "./process-art.js";
+import * as reel from "./process-reel.js";
 
-// Absolute seconds, including holds, are the single timing manifest for the
-// animation player, progress labels and reduced-motion still scenes.
+// The 30 s process film (landscape: src/process-art.js; phones: the portrait reel, src/process-reel.js)
+// is a pure function of time and loops seamlessly. These absolute
+// seconds are the single manifest for playback, progress labels and reduced-motion stills.
 export const TOUR_SCENES = Object.freeze([
-  { id: "delivery", start: 0, end: 3, still: 1.8, title: "Delivery to the greenhouse", description: "The team brings the system into the greenhouse." },
-  { id: "installation", start: 3, end: 6, still: 5, title: "Ready for cultivation", description: "Water and nutrients are already present before growth begins." },
-  { id: "capture", start: 6, end: 11, still: 9, title: "Capture CO₂ from the air", description: "Ambient air passes through the filter, which captures CO₂." },
-  { id: "supply", start: 11, end: 15, still: 13, title: "Supply CO₂ to the culture", description: "The captured CO₂ is released and supplied to the prepared culture." },
-  { id: "growth", start: 15, end: 23, still: 20, title: "Microalgae grow", description: "With integrated UV lighting, microalgae use CO₂, water and nutrients to build biomass." },
-  { id: "harvest", start: 23, end: 29, still: 27.5, title: "Harvest and prepare biomass", description: "The harvested microalgae are intended to become liquid fertiliser." },
-  { id: "service", start: 29, end: 32, still: 30.8, title: "Keep track of operation", description: "A touchscreen and machine monitoring are planned to support operation and service." },
-  { id: "closing", start: 32, end: 38, still: 37.5, title: "Fertilise plants on site", description: "The resulting fertiliser is applied to plants in the greenhouse." },
+  ...film.PROCESS_COPY.map(({ id, from, to, still, title, detail }) => ({ id, start: from, end: to, still, title, description: detail })),
+  { id: "overview", start: 26.5, end: film.PROCESS_SECONDS, still: 28, title: ["From carbon to crop."], description: "Algae-based liquid fertiliser. Made on site." },
 ].map(Object.freeze));
 export const TOUR_DURATION = TOUR_SCENES.at(-1).end;
+// Poster and still-mode final hold: the whole system with the closing statement.
+const POSTER_TIME = 28;
+const titleOf = (scene) => scene.title.map((line) => message(line)).join(" ");
+// Same query as the portrait CSS block: phones get the 9:16 reel, everything else the 16:9 film.
+const PORTRAIT_QUERY = "(orientation: portrait) and (max-width: 900px)";
+const LAYOUTS = {
+  film: { module: film, viewBox: "0 0 1920 1080", defs: film.PROCESS_DEFS },
+  reel: { module: reel, viewBox: "0 0 1080 1920", defs: reel.REEL_DEFS },
+};
 
 const clamp = (value) => Math.max(0, Math.min(1, value));
-const monitoringStart = TOUR_SCENES.find((scene) => scene.id === "service").start;
-// Portrait screens need a different camera window. The artwork is landscape,
-// so each scene gets a content-sized window instead of one fixed crop that
-// cuts the left or right side as the phone aspect ratio changes.
-const PORTRAIT_FRAMES = Object.freeze({
-  delivery: { center: 410, width: 720 },
-  installation: { center: 500, width: 620 },
-  capture: { center: 500, width: 520 },
-  supply: { center: 500, width: 520 },
-  growth: { center: 430, width: 500 },
-  harvest: { center: 300, width: 650 },
-  service: { center: 820, width: 460 },
-  closing: { center: 820, width: 500 },
-});
 export function formatTourTime(seconds) {
   const whole = Math.floor(seconds + 1e-6);
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, "0")}`;
@@ -40,157 +32,14 @@ export function sceneAt(time) {
   return index < 0 ? TOUR_SCENES.length - 1 : index;
 }
 
-function buildTimeline(root, isMobile) {
-  const q = (name) => root.querySelectorAll(`[data-art="${name}"]`);
-  const theme = getComputedStyle(root);
-  const color = (name) => theme.getPropertyValue(`--color-${name}`).trim();
-  const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.inOut", duration: .6 } });
-  const show = (name, at, duration = .4) => tl.to(q(name), { autoAlpha: 1, duration }, at);
-  const hide = (name, at, duration = .4) => tl.to(q(name), { autoAlpha: 0, duration }, at);
-  TOUR_SCENES.forEach((scene) => tl.addLabel(scene.id, scene.start));
-  tl.set(root.querySelectorAll(".tour-initial-hidden"), { autoAlpha: 0 }, 0);
-  // One stable pivot keeps camera movement reversible across the timeline.
-  tl.set(q("world"), { svgOrigin: "575 480", smoothOrigin: false, x: 0, y: 0, scale: 1 }, 0);
-  tl.set(q("machine"), { autoAlpha: 0, x: 50 }, 0);
-  tl.set(q("customer"), { x: -50 }, 0);
-  tl.set([q("co2-in"), q("co2-release"), q("culture-bubbles"), q("harvest-flow")], { autoAlpha: 0 }, 0);
-  tl.set([q("capture-particle"), q("released-carbon"), q("captured-carbon")], { autoAlpha: 0, x: 0, y: 0 }, 0);
-  tl.set([q("landscape"), q("greenhouse-rear"), q("crop-rows"), q("greenhouse-front"), q("depth-foreground")], { x: 0, y: 0 }, 0);
-  tl.set(q("microscope"), { svgOrigin: "365 382", smoothOrigin: false, x: isMobile ? 60 : 0, scale: .88 }, 0);
-  tl.set(q("cell-mother"), { transformOrigin: "center", scale: 1 }, 0);
-  tl.set(q("cell-daughter"), { transformOrigin: "center", scale: .68, x: 0, y: 0 }, 0);
-  tl.set(q("cell-colony"), { transformOrigin: "center", scale: .65 }, 0);
-  tl.set(q("product-liquid"), { transformOrigin: "center bottom", scaleY: .05 }, 0);
-  // Keep the worker in the foreground layer so the crop rows do not swallow it.
-  tl.set(q("field-worker"), { svgOrigin: "887 435", smoothOrigin: false, x: 0, y: 0 }, 0);
-  // Liquid volume is present from setup; only algae density changes during growth.
-  tl.set(q("culture"), { fill: color("water"), scaleY: 1 }, 0);
-  tl.set(q("algae-cells"), { autoAlpha: .25 }, 0);
-  tl.set(q("application-plant"), { x: isMobile ? -40 : 0 }, 0);
-  tl.set(q("irrigation-water"), { strokeDashoffset: 70, autoAlpha: 0 }, 0);
-
-  show("van", "delivery", .15);
-  tl.fromTo(q("van"), { x: -330 }, { x: -70, duration: 1.4, immediateRender: false }, "delivery");
-  tl.to(q("wheel"), { rotation: 300, transformOrigin: "50% 50%", duration: 1.4, ease: "none" }, "delivery");
-  show("machine", "delivery+=1.1"); show("trolley", "delivery+=1.1");
-  tl.set(q("trolley"), { x: 50 }, "delivery");
-  show("employee", "delivery+=1.2");
-  tl.to([q("machine"), q("trolley")], { x: 0, duration: 1.2 }, "delivery+=1.4");
-  tl.to(q("van"), { x: -650, duration: .8 }, "delivery+=2.1");
-  hide("van", "installation", .1); hide("trolley", "installation", .25);
-
-  show("connections", "installation", .25);
-  show("checklist", "installation+=.1");
-  tl.fromTo(q("tick"), { autoAlpha: 0, scale: .6 }, { autoAlpha: 1, scale: 1, stagger: .22, duration: .2, transformOrigin: "center", immediateRender: false }, "installation+=.2");
-  show("cutaway", "installation+=.5"); hide("front-panel", "installation+=.5");
-  show("nutrient-flow", "installation+=.5");
-  tl.to(q("nutrient-flow"), { strokeDashoffset: -22, duration: 1, ease: "none" }, "installation+=.5");
-  hide("nutrient-flow", "installation+=1.5");
-  hide("checklist", "installation+=1.7"); hide("connections", "installation+=2");
-  hide("employee", "installation+=2");
-  tl.to(q("customer"), { x: -75, autoAlpha: 0, duration: .6 }, "installation+=2.1");
-
-  // A finite depth move opens the cabinet. Each layer returns for the final hold.
-  hide("status-light", "capture", .25);
-  tl.to(q("world"), { scale: isMobile ? 1.08 : 1.12, duration: .8 }, "capture");
-  tl.to(q("landscape"), { x: -10, y: -3, duration: .8 }, "capture");
-  tl.to(q("greenhouse-rear"), { x: -6, duration: .8 }, "capture");
-  tl.to(q("crop-rows"), { x: 5, duration: .8 }, "capture");
-  tl.to(q("greenhouse-front"), { x: 9, duration: .8 }, "capture");
-  tl.to(q("depth-foreground"), { x: 18, y: 4, duration: .8 }, "capture");
-  show("air-stream", "capture+=.3");
-  tl.to(q("air-stream"), { strokeDashoffset: -90, duration: 4, ease: "none" }, "capture+=.3");
-  show("co2-in", "capture+=.4", .15);
-  tl.fromTo(q("capture-particle"), { x: 0, autoAlpha: 0 }, { x: 88, autoAlpha: 1, duration: 1.25, stagger: .2, repeat: 1, repeatDelay: .4, ease: "none", immediateRender: false }, "capture+=.5");
-  show("filter-charge", "capture+=1", .2);
-  tl.to(q("captured-carbon"), { autoAlpha: 1, stagger: .32, duration: .2 }, "capture+=1.2");
-  tl.to(q("cartridge"), { fill: color("leaf"), duration: 2.2 }, "capture+=1.4");
-  hide("co2-in", "capture+=4.3", .25); hide("air-stream", "capture+=4.4", .25);
-
-  // Carbon follows the manifold, then drops into each prepared glass vessel.
-  tl.to(q("cartridge"), { fill: color("water"), duration: .6 }, "supply");
-  show("release-route", "supply+=.1", .2);
-  tl.to(q("release-route"), { strokeDashoffset: -44, duration: 3.2, ease: "none" }, "supply+=.1");
-  show("co2-release", "supply+=.2", .15);
-  q("released-carbon").forEach((particle, index) => {
-    for (let pass = 0; pass < 2; pass += 1) {
-      const at = TOUR_SCENES[3].start + .3 + index * .23 + pass * 1.45;
-      tl.fromTo(particle, { x: 0, y: 0, autoAlpha: 0 }, { autoAlpha: 1, duration: .1, immediateRender: false }, at);
-      tl.to(particle, { x: 24 + index * 30, duration: .42, ease: "none" }, at + .1);
-      tl.to(particle, { y: 25, duration: .38, ease: "none" }, at + .52);
-      tl.to(particle, { autoAlpha: 0, duration: .12 }, at + .9);
-    }
-  });
-  tl.to(q("captured-carbon"), { autoAlpha: 0, stagger: .22, duration: .2 }, "supply+=.5");
-  show("nutrient-flow", "supply+=.6", .2);
-  tl.to(q("nutrient-flow"), { strokeDashoffset: -52, duration: 2.6, ease: "none" }, "supply+=.6");
-  tl.to(q("cartridge"), { fill: color("tint"), duration: .6 }, "supply+=2.9");
-  hide("co2-release", "supply+=3.5", .3);
-  hide("filter-charge", "supply+=3.4", .2); hide("release-route", "supply+=3.5", .3);
-  hide("nutrient-flow", "supply+=3.5", .3);
-
-  // The culture stays full. A connected cutaway reveals membranes and division.
-  tl.to(q("world"), { scale: isMobile ? 1.05 : 1.1, x: isMobile ? 10 : 18, duration: .9 }, "growth");
-  tl.to(q("microscope"), { autoAlpha: 1, scale: 1, duration: .65 }, "growth+=.25");
-  tl.to(q("culture"), { fill: color("leaf"), duration: 6 }, "growth+=.2");
-  tl.to(q("algae-cells"), { autoAlpha: 1, duration: 5 }, "growth+=.4");
-  tl.fromTo(q("culture-bubbles"), { y: 10, autoAlpha: 0 }, { y: -16, autoAlpha: .85, duration: 2, repeat: 2, ease: "none", immediateRender: false }, "growth+=.6");
-  show("culture-light", "growth+=.6", .4);
-  tl.to(q("culture-light"), { strokeDashoffset: -40, duration: 6, ease: "none" }, "growth+=.6");
-  tl.fromTo(q("light-photons"), { x: 0, y: 0, autoAlpha: 0 }, { x: 0, y: 40, autoAlpha: 1, duration: 1.2, repeat: 3, repeatDelay: .3, ease: "none", immediateRender: false }, "growth+=.7");
-  tl.fromTo(q("microscope-bubbles"), { y: 16, autoAlpha: 0 }, { y: -20, autoAlpha: .85, duration: 1.9, repeat: 2, repeatDelay: .3, ease: "none", immediateRender: false }, "growth+=.8");
-  tl.to(q("cell-mother"), { scaleX: 1.22, scaleY: 1.05, duration: 1.2 }, "growth+=1.4");
-  hide("cell-mother", "growth+=2.8", .25); show("cell-daughter", "growth+=2.8", .25);
-  q("cell-daughter").forEach((cell, index) => {
-    tl.to(cell, { x: index ? 24 : -24, y: index ? 9 : -5, scale: 1, rotation: index ? 14 : -15, duration: 1.8 }, "growth+=3");
-  });
-  tl.to(q("cell-colony"), { autoAlpha: 1, scale: 1, duration: 1.6 }, "growth+=4.5");
-  tl.to(q("cell-companions"), { y: -7, x: 3, duration: 5.5, ease: "sine.inOut" }, "growth+=1");
-  hide("culture-bubbles", "growth+=7", .5);
-  hide("microscope", "growth+=7.25", .45);
-
-  tl.to(q("world"), { scale: isMobile ? 1.08 : 1.12, x: 0, duration: .65 }, "harvest");
-  show("harvest-flow", "harvest");
-  tl.to(q("harvest-flow"), { strokeDashoffset: -90, duration: 5.2, ease: "none" }, "harvest");
-  tl.to(q("separator"), { rotation: 540, transformOrigin: "center", duration: 4.6, ease: "none" }, "harvest+=.3");
-  show("product", "harvest+=.6");
-  show("collection-stream", "harvest+=1", .2);
-  tl.to(q("collection-stream"), { strokeDashoffset: -42, duration: 4.2, ease: "none" }, "harvest+=1");
-  tl.to(q("product-liquid"), { scaleY: 1, duration: 3.4 }, "harvest+=1.2");
-  hide("harvest-flow", "harvest+=5.3"); hide("collection-stream", "harvest+=5.3", .3);
-
-  hide("cutaway", "service", .4); show("front-panel", "service", .4);
-  show("status-light", "service");
-  tl.to(q("world"), { scale: isMobile ? 1.06 : 1.1, x: isMobile ? -18 : 0, duration: .6 }, "service");
-  hide("screen-ok", "service", .2); show("screen-cards", "service", .3);
-  tl.to(q("touchscreen"), { scale: 1.2, transformOrigin: "left center", duration: .4 }, "service");
-  show("data-line", "service+=.3"); show("support", "service+=.6");
-  tl.to(q("data-line"), { strokeDashoffset: -25, duration: 1.8, ease: "none" }, "service+=.3");
-  hide("support", "service+=2.2", .4); hide("data-line", "service+=2.2", .4);
-
-  // The final hold shows actual application, inside the same greenhouse.
-  tl.to(q("touchscreen"), { scale: 1, duration: .6 }, "closing");
-  tl.to(q("world"), { scale: 1, x: 0, y: 0, duration: .8 }, "closing");
-  tl.to([q("landscape"), q("greenhouse-rear"), q("crop-rows"), q("greenhouse-front"), q("depth-foreground")], { x: 0, y: 0, duration: .8 }, "closing");
-  tl.to(q("field-worker"), { x: isMobile ? -170 : -120, y: isMobile ? 12 : 8, scale: isMobile ? 1.12 : 1.18, duration: .8 }, "closing");
-  tl.set(q("application"), { x: isMobile ? -40 : 0 }, "closing");
-  hide("rake", "closing", .2);
-  show("application", "closing+=.8");
-  show("irrigation-water", "closing+=1", .15);
-  tl.to(q("irrigation-water"), { strokeDashoffset: 0, duration: 3.2, ease: "none" }, "closing+=1");
-  show("soil-moisture", "closing+=1.7", 1);
-  show("root-uptake", "closing+=2", .8);
-  tl.to(q("application-plant"), { scale: 1.08, transformOrigin: "center bottom", duration: 2 }, "closing+=2");
-  // The manifest sets the final hold. No independent repeating animations.
-  tl.to({ time: 0 }, { time: TOUR_DURATION, duration: TOUR_DURATION, ease: "none" }, 0);
-  return tl;
-}
+// GSAP is only the clock: play, pause and seek; renderFrame paints from its time. Frame 30 s equals
+// frame 0 s, so autoplay repeats until the visitor pauses or exits.
+const buildClock = () => gsap.timeline({ paused: true, repeat: -1 }).to({}, { duration: TOUR_DURATION, ease: "none" });
 
 export function initFunctionTour(root) {
   if (root.dataset.tourReady) return () => {};
   root.dataset.tourReady = "true";
   const $ = (selector) => root.querySelector(selector);
-  const stage = $("[data-tour-stage]");
   const svg = $("[data-tour-svg]");
   const begin = $("[data-tour-begin]");
   const toggle = $("[data-tour-toggle]");
@@ -207,33 +56,28 @@ export function initFunctionTour(root) {
   const sceneTitle = $("[data-tour-scene-title]");
   const sceneDescription = $("[data-tour-scene-description]");
   const announcement = $("[data-tour-announce]");
-  const privacy = $("[data-tour-privacy]");
+  const defsLayer = $("[data-process-defs]");
+  const artLayer = $("[data-process-art]");
+  const copyLayer = $("[data-process-copy]");
   const lastScene = TOUR_SCENES.length - 1;
   progressBar.setAttribute("aria-valuemax", String(TOUR_DURATION));
   const durationLabel = $("[data-tour-duration]");
   durationLabel.textContent = message("A {duration}-second animation. Pause or replay at any time.", { duration: TOUR_DURATION });
   durationLabel.hidden = false;
   const abort = new AbortController();
-  let timeline, mediaContext;
+  let timeline, portrait = false;
   let state = "poster", progress = 0, currentScene = -1, displayedSecond = -1;
   let reduceMotion = false, disposed = false, activation = 0;
 
-  function isPortraitViewport() {
-    return stage.clientHeight > stage.clientWidth;
-  }
-
-  function updateResponsiveViewport(sceneId = root.dataset.scene || "delivery") {
-    const portrait = isPortraitViewport();
-    let view = [0, 0, 1000, 620];
-    if (portrait) {
-      const frame = PORTRAIT_FRAMES[sceneId] ?? PORTRAIT_FRAMES.delivery;
-      const aspectWidth = 620 * stage.clientWidth / Math.max(stage.clientHeight, 1);
-      const width = Math.min(1000, Math.max(aspectWidth, frame.width));
-      const x = Math.max(0, Math.min(1000 - width, frame.center - width / 2));
-      view = [x, 0, width, 620];
+  function paint(time) {
+    const layout = LAYOUTS[portrait ? "reel" : "film"];
+    if (svg.dataset.layout !== (portrait ? "reel" : "film")) {
+      svg.dataset.layout = portrait ? "reel" : "film";
+      svg.setAttribute("viewBox", layout.viewBox);
+      defsLayer.innerHTML = layout.defs;
     }
-    svg.setAttribute("viewBox", view.join(" "));
-    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    artLayer.innerHTML = layout.module.artwork(time);
+    copyLayer.innerHTML = layout.module.copy(time);
   }
 
   function setState(value) {
@@ -254,6 +98,7 @@ export function initFunctionTour(root) {
 
   function renderFrame(time, announce = true) {
     progress = clamp(time / TOUR_DURATION);
+    paint(time);
     root.dataset.tourTime = time.toFixed(2);
     const index = sceneAt(time);
     const scene = TOUR_SCENES[index];
@@ -261,11 +106,9 @@ export function initFunctionTour(root) {
     if (sceneChanged) {
       currentScene = index;
       root.dataset.scene = scene.id;
-      updateResponsiveViewport(scene.id);
-      sceneTitle.textContent = message(scene.title);
+      sceneTitle.textContent = titleOf(scene);
       sceneDescription.textContent = message(scene.description);
-      if (announce) announcement.textContent = message(scene.title) + ". " + message(scene.description);
-      privacy.hidden = time < monitoringStart;
+      if (announce) announcement.textContent = titleOf(scene).replace(/\.$/, "") + ". " + message(scene.description);
       previous.disabled = index === 0;
       next.textContent = message(index === lastScene ? "Finish" : "Next");
     }
@@ -274,7 +117,7 @@ export function initFunctionTour(root) {
     if (whole !== displayedSecond || sceneChanged) {
       displayedSecond = whole;
       progressBar.setAttribute("aria-valuenow", String(whole));
-      progressBar.setAttribute("aria-valuetext", message("{elapsed} of {duration} seconds. {scene}", { elapsed: whole, duration: TOUR_DURATION, scene: message(scene.title) }));
+      progressBar.setAttribute("aria-valuetext", message("{elapsed} of {duration} seconds. {scene}", { elapsed: whole, duration: TOUR_DURATION, scene: titleOf(scene) }));
       timeLabel.textContent = `${formatTourTime(time)} / ${formatTourTime(TOUR_DURATION)}`;
     }
   }
@@ -301,7 +144,7 @@ export function initFunctionTour(root) {
     setState("complete");
     trackEvent("tour-complete", { mode: reduceMotion ? "still" : "animation" });
     timeline?.progress(1, true);
-    renderFrame(TOUR_DURATION);
+    renderFrame(POSTER_TIME);
     hint.textContent = message("The animation is complete. Take your time with the final view.");
     if (refocus) replay.focus({ preventScroll: true });
   }
@@ -319,7 +162,7 @@ export function initFunctionTour(root) {
     timeline = null;
     progress = 0; currentScene = -1; displayedSecond = -1;
     setState(reduceMotion ? "still" : "paused");
-    mediaContext.buildTour();
+    timeline = buildClock();
     wireTimeline();
     timeline.progress(0, true);
     renderFrame(0, false);
@@ -350,7 +193,7 @@ export function initFunctionTour(root) {
     progress = 0; currentScene = -1; displayedSecond = -1;
     delete root.dataset.scene;
     delete root.dataset.tourTime;
-    privacy.hidden = true;
+    paint(POSTER_TIME);
     $("[data-tour-announce]").textContent = message("Animation exited.");
     begin.focus({ preventScroll: true });
   }
@@ -364,14 +207,14 @@ export function initFunctionTour(root) {
   }
 
   const mm = gsap.matchMedia();
-  mm.add({ reduce: "(prefers-reduced-motion: reduce)", portrait: "(orientation: portrait) and (max-width: 900px)", all: "all" }, (context) => {
+  mm.add({ reduce: "(prefers-reduced-motion: reduce)", phone: PORTRAIT_QUERY, all: "all" }, (context) => {
     reduceMotion = Boolean(context.conditions.reduce);
-    mediaContext = context;
-    context.add("buildTour", () => { timeline = buildTimeline(root, Boolean(context.conditions.portrait)); });
-    if (state !== "poster") {
+    portrait = Boolean(context.conditions.phone);
+    if (state === "poster") paint(POSTER_TIME);
+    else {
       const previousState = state;
       const savedTime = progress * TOUR_DURATION;
-      context.buildTour();
+      timeline = buildClock();
       wireTimeline();
       timeline.time(savedTime, true);
       setState(previousState === "complete" ? "complete" : reduceMotion ? "still" : previousState);
@@ -382,11 +225,6 @@ export function initFunctionTour(root) {
     return () => { timeline?.pause(); timeline = null; };
   }, root);
 
-  function resize() {
-    updateResponsiveViewport();
-    $("[data-art=data-route]").setAttribute("d", isPortraitViewport() ? "M692 338c48-2-26-123 10-132" : "M692 338c83-1 76-146 171-147");
-  }
-  resize();
   const on = (target, type, handler, options = {}) => target.addEventListener(type, handler, { ...options, signal: abort.signal });
   on(begin, "click", () => state === "paused" ? resume() : start());
   on(toggle, "click", () => state === "playing" ? pause() : resume());
@@ -398,7 +236,6 @@ export function initFunctionTour(root) {
     if (event.key === "Escape") { event.preventDefault(); exit(); }
   });
   on(document, "visibilitychange", () => { if (document.hidden) pause("Paused while this tab was hidden. Resume when you are ready."); });
-  on(window, "resize", resize, { passive: true });
   begin.disabled = false;
 
   return () => {

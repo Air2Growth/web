@@ -40,10 +40,8 @@
 
   <section id="function-animation" class="tour-theatre" aria-labelledby="tour-theatre-heading">
     <div class="tour-theatre-header site-shell">
-      <div class="tour-theatre-intro">
-        <h2 id="tour-theatre-heading" class="tour-section-heading">Das Prinzip in Bewegung.</h2>
-        <p>Begleiten Sie das System im Gewächshaus: von der vorbereiteten Mikroalgenkultur bis zur Düngung der Pflanzen. Die Animation zeigt unser Entwicklungsprinzip im Zeitraffer.</p>
-      </div>
+      <h2 id="tour-theatre-heading" class="tour-section-heading">Das Prinzip in Bewegung.</h2>
+      <p class="tour-theatre-lede">Begleiten Sie das CO₂ von der Luft bis zur Düngung der Pflanzen. Die Animation zeigt unser Entwicklungsprinzip im Zeitraffer und läuft in einer Schleife.</p>
       <div class="tour-launch" data-tour-launch>
         <a class="tour-text-link" href="#journey-explained">Erklärung lesen</a>
         <p data-tour-duration hidden></p>
@@ -52,23 +50,20 @@
     </div>
     <div class="tour-stage" data-tour-stage>
       <button class="tour-stage-play tour-button tour-button-primary" type="button" data-tour-begin data-tour-replay disabled aria-label="Animation starten" data-umami-event="tour-stage-control"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z" fill="currentColor"/></svg><span data-tour-play-label>Animation starten</span></button>
-      <div class="tour-art" data-tour-art>
-        <!-- @include function-illustration -->
-      </div>
-      <div class="tour-scene-copy" data-tour-caption hidden>
-        <p data-tour-scene-title>Ankunft im Gewächshaus</p>
-        <p data-tour-scene-description>Unser Team bringt das System an den vorgesehenen Standort.</p>
+      <!-- @include function-illustration -->
+      <div class="tour-sr-only" data-tour-caption hidden>
+        <p data-tour-scene-title></p>
+        <p data-tour-scene-description></p>
       </div>
       <div class="tour-controls" data-tour-controls hidden aria-label="Toursteuerung" tabindex="-1">
-        <div class="tour-progress"><div class="tour-progress-track" role="progressbar" aria-label="Tourfortschritt" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" data-tour-progress><span data-progress-fill></span></div><span class="tour-time" data-tour-time></span></div>
-        <div class="tour-control-buttons">
-          <button class="tour-button tour-button-primary" type="button" data-tour-toggle data-umami-event="tour-playback-toggle">Pause</button>
-          <button class="tour-button tour-button-primary" type="button" data-tour-replay hidden data-umami-event="tour-replay">Wiederholen</button>
-          <button class="tour-button tour-button-quiet" type="button" data-tour-previous hidden data-umami-event="tour-previous">Zurück</button>
-          <button class="tour-button tour-button-primary" type="button" data-tour-next hidden data-umami-event="tour-next">Weiter</button>
-          <button class="tour-button tour-button-quiet" type="button" data-tour-exit data-umami-event="tour-exit">Tour beenden</button>
-          <a class="tour-text-link tour-skip" href="#journey-explained" data-tour-skip>Tour überspringen</a>
-        </div>
+        <div class="tour-progress-track" role="progressbar" aria-label="Tourfortschritt" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0" data-tour-progress><span data-progress-fill></span></div>
+        <span class="tour-time" data-tour-time></span>
+        <button class="tour-button tour-button-primary" type="button" data-tour-toggle data-umami-event="tour-playback-toggle">Pause</button>
+        <button class="tour-button tour-button-primary" type="button" data-tour-replay hidden data-umami-event="tour-replay">Wiederholen</button>
+        <button class="tour-button tour-button-quiet" type="button" data-tour-previous hidden data-umami-event="tour-previous">Zurück</button>
+        <button class="tour-button tour-button-primary" type="button" data-tour-next hidden data-umami-event="tour-next">Weiter</button>
+        <button class="tour-button tour-button-quiet" type="button" data-tour-exit data-umami-event="tour-exit">Tour beenden</button>
+        <a class="tour-text-link tour-skip" href="#journey-explained" data-tour-skip>Tour überspringen</a>
       </div>
     </div>
   </section>
@@ -137,7 +132,6 @@
       <details class="tour-service">
         <summary data-umami-event="disclosure-toggle" data-umami-event-section="tour-service">Was ist für Bedienung und Service geplant?</summary>
         <p>Ein Touchscreen soll Betriebsstatus und Füllstände zeigen. Für den Service ist die Übermittlung von Maschinenzuständen und Fehlercodes vorgesehen. Weitere private Informationen vom Standort sollen dabei nicht erfasst werden. Die genaue Umsetzung wird während der Entwicklung geprüft.</p>
-        <aside class="tour-privacy" data-tour-privacy hidden><p><strong>Maschinenüberwachung</strong><span>Nur Maschinenzustände. Keine privaten Informationen.</span></p></aside>
       </details>
     </div>
   </section>

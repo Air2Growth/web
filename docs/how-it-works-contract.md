@@ -4,18 +4,20 @@
 
 The German `/function` and English `/en/how-it-works` pages explain the intended
 grower benefits and biological process of Air2Growth. Static content remains
-readable before the optional illustrated tour is activated. The tour uses the
-same SVG world for guided playback, manual scroll exploration, and
-reduced-motion still scenes.
+readable before the optional animation is activated. The animation is the 30 s
+process film from `animation/` (Air2Growth-Process-30s, and its portrait Reel
+cut on phones), re-created as time-driven SVG. It loops until paused or exited,
+and reduced motion gets still scenes.
 
 This contract covers the page component, rather than the whole repository.
 The visual direction is recorded in [the design plan](./how-it-works-design.md).
 
 ## Interface
 
-- [`src/function-tour.js:TOUR_SCENES`](../src/function-tour.js) exports eight
+- [`src/function-tour.js:TOUR_SCENES`](../src/function-tour.js) exports six
   frozen scene records with `id`, `start`, `end`, `still`, `title`, and
-  `description`. `TOUR_DURATION` is derived from the final scene's end.
+  `description`. `title` is an array of lines. `TOUR_DURATION` (30 s) is the final
+  scene's end.
 - [`src/function-tour.js:formatTourTime`](../src/function-tour.js) formats
   seconds as a minute/second label; `sceneAt(time)` selects a scene index.
 - [`src/function-tour.js:initFunctionTour`](../src/function-tour.js) enhances
@@ -29,11 +31,13 @@ The visual direction is recorded in [the design plan](./how-it-works-design.md).
   is the main hero link's destination, keeping the optional tour reachable
   before the detailed written process. The static greenhouse artwork is
   [`public/img/function-ecosystem.svg`](../public/img/function-ecosystem.svg).
-- [`templates/partials/function-illustration.html:data-art`](../templates/partials/function-illustration.html)
-  provides the SVG world and named animation targets consumed by
-  `buildTimeline(root, isMobile)`. Dimensional layers include `greenhouse-rear`,
-  `crop-rows`, `greenhouse-front`, and `depth-foreground`. The biological
-  close-up uses `microscope`, `cell-mother`, `cell-daughter`, and `cell-colony`.
+- [`templates/partials/function-illustration.html`](../templates/partials/function-illustration.html)
+  is an empty SVG with `data-process-defs`, `data-process-art` and
+  `data-process-copy` layers. [`src/process-art.js`](../src/process-art.js)
+  (landscape 1920×1080) and [`src/process-reel.js`](../src/process-reel.js)
+  (portrait 1080×1920, used under `(orientation: portrait) and (max-width: 900px)`)
+  each export `artwork(time)` and `copy(time)`, pure functions returning SVG
+  markup, plus static defs. `initFunctionTour` repaints from `renderFrame`.
 - [`src/main.ts:tour`](../src/main.ts) loads the tour module only when its
   root exists and registers its cleanup for Vite hot disposal.
 - [`src/messages.ts:message`](../src/messages.ts) resolves runtime text from
@@ -43,26 +47,26 @@ The visual direction is recorded in [the design plan](./how-it-works-design.md).
 ## Invariants
 
 - [`src/function-tour.js:TOUR_SCENES`](../src/function-tour.js): scene order
-  is delivery, installation, capture, supply, growth, harvest, service, and
-  closing. The current total is 38 seconds. Scene timings and still positions
-  are shared by playback, progress labels, and reduced-motion navigation.
-- [`src/function-tour.js:buildTimeline`](../src/function-tour.js): water and
-  nutrients are present at setup; growth changes the culture's density and
-  colour. Cultivation uses integrated UV lights, represented by the
-  `culture-light` artwork and described in the growth scene. CO₂ capture,
-  supply, growth, and harvest are separate phases.
-- [`src/function-tour.js:buildTimeline`](../src/function-tour.js): depth-layer
-  parallax, captured/released carbon, cell division, collection flow, and
-  root-zone application all belong to the same finite timeline. The
-  microscope is visible during growth and hidden by harvest. Closing returns
-  the world camera and depth-layer translations to their initial framing.
+  is capture, feed, grow, ultrasound, fertiliser, overview; the total is 30
+  seconds. Scene timings and still positions are shared by playback, progress
+  labels, and reduced-motion navigation.
+- [`src/process-art.js`](../src/process-art.js) and
+  [`src/process-reel.js`](../src/process-reel.js): frame 30 s equals frame 0 s, so
+  the GSAP clock (`repeat: -1`) loops seamlessly. GSAP is only the clock; all
+  motion is derived from time. The film shows water and nutrients being fed to the
+  reactor, a sorbent capture module and ultrasound processing; the written
+  explanation on the page still says water and nutrients are present in the culture.
+- Strings in the artwork go through `message()`; every one needs a `de/tour.json`
+  entry. The film's own copy is part of the SVG, so the HTML caption is
+  screen-reader-only.
 - [`src/function-tour.js:start`](../src/function-tour.js): the bounded
   animation begins only after activation. It stays in normal document flow.
   Reduced motion calls `showStill(0)` instead of starting autoplay.
 - [`src/function-tour.js:resume`](../src/function-tour.js): playback resumes
   from the current GSAP timeline time and leaves native scrolling untouched.
-- [`src/function-tour.js:finish`](../src/function-tour.js): completion preserves
-  the final greenhouse and plant-application view in normal flow.
+- [`src/function-tour.js:finish`](../src/function-tour.js): only reached in
+  reduced-motion still mode; it holds the closing overview. Autoplay never
+  completes.
 - [`src/function-tour.js:exit`](../src/function-tour.js): exit restores the
   poster and focuses the start button. `continueWebsite()` focuses
   `journey-heading` and scrolls to the written explanation.
@@ -75,11 +79,11 @@ The visual direction is recorded in [the design plan](./how-it-works-design.md).
 
 - [`src/function-tour.js:setState`](../src/function-tour.js) and
   `renderFrame()` update root data attributes, control visibility, text,
-  SVG styles, progress accessibility attributes, and the live status region.
+  the painted SVG, progress accessibility attributes, and the live status region.
 - [`src/function-tour.js:resume`](../src/function-tour.js) plays the GSAP
   timeline from its current time and leaves document scrolling untouched.
 - [`src/function-tour.js:on`](../src/function-tour.js) registers input,
-  visibility, and resize listeners using one `AbortController`. The returned
+  visibility listeners using one `AbortController`. The returned
   cleanup aborts listeners, stops playback, and reverts the timeline and media
   context.
 - [`src/function-tour.js:initFunctionTour`](../src/function-tour.js) performs
@@ -102,8 +106,7 @@ await (await import('/tests/function-tour.browser.js')).runFunctionTourChecks()
 ```
 
 [`tests/function-tour.browser.js:runFunctionTourChecks`](../tests/function-tour.browser.js)
-checks actual scroll playback, touch interruption, all eight scenes, timing,
-reverse exploration, replay cleanup, focus, and reduced-motion navigation.
-It also checks cell-division visibility and reversal, collection flow, and the
-final root-zone view.
+checks autoplay, pause and resume, all six scenes in order and the loop restart
+(it runs for about 35 seconds), the portrait reel layout, poster repaint after
+Escape, hidden-tab pause, and reduced-motion navigation.
 Also inspect the layout at desktop and narrow mobile widths in both languages.

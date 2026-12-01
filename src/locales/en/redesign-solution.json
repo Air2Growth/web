@@ -24,7 +24,6 @@
   "Ausgangspunkt.": "with air.",
   "Das System gewinnt CO₂ aus der Umgebungsluft und führt es einer mit Wasser und Nährstoffen vorbereiteten Kultur zu. Mit Licht nutzen Mikroalgen das gewonnene CO₂ für ihr Wachstum. Aus der geernteten Biomasse soll Bio-Flüssigdünger entstehen.": "The system captures CO₂ from the surrounding air and supplies it to a culture already prepared with water and nutrients. With light, microalgae use the captured CO₂ to grow. The harvested biomass is intended to become organic liquid fertiliser.",
   "Die Animation ansehen": "Watch the animation",
-  "Vom Gewächshaus bis zur gedüngten Pflanze": "From greenhouse setup to fertilising plants",
   "Ihre Fragen.": "Your questions.",
   "Unser Stand.": "Our progress.",
   "Was bereits feststeht und was wir gemeinsam mit der Praxis herausfinden wollen.": "What we know so far, and what we want to find out together with growers.",
@@ -47,11 +46,8 @@
   "Unsere bisherigen Meilensteine": "Our milestones so far",
   "So soll aus Luft": "How air could help",
   "Dünger werden.": "grow your fertiliser.",
-  "Begleiten Sie das System im Gewächshaus: von der vorbereiteten Mikroalgenkultur bis zur Düngung der Pflanzen. Die Animation zeigt unser Entwicklungsprinzip im Zeitraffer.": "Follow the system in a greenhouse, from a prepared microalgae culture to fertilising plants. The animation shows our development principle in time-lapse.",
   "Animation starten": "Start the animation",
   "Erklärung lesen": "Read the explanation",
-  "Ankunft im Gewächshaus": "Arrival at the greenhouse",
-  "Unser Team bringt das System an den vorgesehenen Standort.": "Our team brings the system to its intended location.",
   "Das biologische Prinzip.": "The biological principle.",
   "Wasser und Nährstoffe sind bereits in der Kultur vorhanden. Das System gewinnt CO₂ aus der Umgebungsluft und führt es den Mikroalgen zu. Mit integrierter UV-Beleuchtung wachsen die Algen; aus der geernteten Biomasse soll Flüssigdünger für Pflanzen entstehen.": "Water and nutrients are already present in the culture. The system captures CO₂ from the surrounding air and supplies it to microalgae. With integrated UV lighting, the algae grow; the harvested biomass is intended to become liquid fertiliser for plants.",
   "Air2Growth befindet sich in der Entwicklung. Die Darstellung ist schematisch und beschleunigt den biologischen Prozess; sie zeigt keine reale Wachstumsdauer.": "Air2Growth is in development. This schematic speeds up the biological process; it does not show actual growth times.",
@@ -95,5 +91,7 @@
   "Könnte das zu Ihrem Betrieb passen?": "Could this fit your farm?",
   "Pflanzenreihen wachsen in einem hellen Gewächshaus.": "Rows of plants grow in a bright greenhouse.",
   "Pflanzenreihen in einem Gewächshaus als möglicher Ort für die Entwicklung des Systems.": "Rows of plants in a greenhouse as a possible setting for developing the system.",
-  "Ein Gewächshaus ist der Ort, an dem unser System mit der Praxis wachsen soll.": "A greenhouse is where we want the system to grow with real practice."
+  "Ein Gewächshaus ist der Ort, an dem unser System mit der Praxis wachsen soll.": "A greenhouse is where we want the system to grow with real practice.",
+  "Von der Luft bis zur gedüngten Pflanze": "From air to fertilised plants",
+  "Begleiten Sie das CO₂ von der Luft bis zur Düngung der Pflanzen. Die Animation zeigt unser Entwicklungsprinzip im Zeitraffer und läuft in einer Schleife.": "Follow the CO₂ from the air to the fertilised plants. The animation shows our development principle in time lapse and plays on a loop."
 }

@@ -1,6 +1,6 @@
 // Run in the T3 preview on the Vite /function page:
 // await (await import('/tests/function-tour.browser.js')).runFunctionTourChecks()
-// Exercises the normal-flow autoplay animation without taking over scrolling.
+// Exercises the looping process film without taking over scrolling.
 import { initFunctionTour, TOUR_DURATION, TOUR_SCENES } from "../src/function-tour.js";
 
 export async function runFunctionTourChecks() {
@@ -48,58 +48,66 @@ export async function runFunctionTourChecks() {
   });
   observer.observe(root, { attributes: true, attributeFilter: ["data-scene"] });
   await launch();
-  assert(TOUR_DURATION >= 35 && TOUR_DURATION <= 40, "Animation must fit the approved duration");
+  assert(TOUR_DURATION === 30, "The process film is 30 seconds");
   assert(Number($("[data-tour-progress]").getAttribute("aria-valuemax")) === TOUR_DURATION, "Progress duration must come from the manifest");
-  await waitFor(() => state() === "complete", TOUR_DURATION * 1000 + 3000);
+  assert($("[data-process-art]").childElementCount > 0 && $("[data-process-copy]").childElementCount > 0, "Playback must paint the artwork");
+  assert($("[data-tour-svg]").getAttribute("viewBox") === "0 0 1920 1080", "Landscape uses the 16:9 film");
+  // Wait for one full loop plus the start of the next: scenes in order, then back to the first.
+  await waitFor(() => seen.length > TOUR_SCENES.length, TOUR_DURATION * 1000 + 3000);
   observer.disconnect();
-  assert(seen.join(",") === TOUR_SCENES.map((scene) => scene.id).join(","), "All scenes must play in order: " + seen);
-  assert(!document.querySelector(".pin-spacer"), "Completion must leave the document flow intact");
-  assert(getComputedStyle($("[data-art=application]")).visibility === "visible", "Final hold must show fertiliser application");
-  assert(getComputedStyle($("[data-art=irrigation-water]")).visibility === "visible", "Final hold must show the pouring stream");
-  assert($("[data-tour-time]").textContent.endsWith("0:38"), "Displayed timing must match the measured duration");
-  results.push({ check: "Eight scenes, worker foreground and pouring stream", passed: true });
+  assert(seen.slice(0, TOUR_SCENES.length).join(",") === TOUR_SCENES.map((scene) => scene.id).join(","), "All scenes must play in order: " + seen);
+  assert(seen[TOUR_SCENES.length] === TOUR_SCENES[0].id && state() === "playing", "The animation must loop instead of finishing");
+  assert(!document.querySelector(".pin-spacer"), "Looping must leave the document flow intact");
+  results.push({ check: "Six scenes in order, then the loop restarts", passed: true });
 
-  const worker = $("[data-art=field-worker]");
-  const crops = $("[data-art=crop-rows]");
-  assert(crops.compareDocumentPosition(worker) & Node.DOCUMENT_POSITION_FOLLOWING, "Worker must be painted after crop rows");
-  $("[data-tour-replay]").click();
-  await waitFor(() => state() === "playing");
   Object.defineProperty(document, "hidden", { configurable: true, value: true });
   document.dispatchEvent(new Event("visibilitychange"));
   assert(state() === "paused", "Hidden tab must pause");
   delete document.hidden;
   window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
   assert(state() === "poster" && document.activeElement === $("[data-tour-begin]"), "Escape must exit and return focus");
-  results.push({ check: "Hidden-tab pause, Escape and cleanup", passed: true });
+  assert($("[data-process-art]").childElementCount > 0, "Exit must repaint the poster");
+  results.push({ check: "Hidden-tab pause, Escape and poster repaint", passed: true });
 
-  const stillRoot = root.cloneNode(true);
-  delete stillRoot.dataset.tourReady;
-  root.replaceWith(stillRoot);
-  const originalMatchMedia = window.matchMedia;
-  let cleanup;
-  try {
-    window.matchMedia = function (query) {
-      const result = originalMatchMedia.call(window, query);
-      if (query.includes("prefers-reduced-motion")) Object.defineProperty(result, "matches", { value: true });
-      return result;
-    };
-    cleanup = initFunctionTour(stillRoot);
-    const q = (selector) => stillRoot.querySelector(selector);
-    await sleep(35);
+  // Run a fresh copy of the section under a faked media query, then restore the page.
+  async function withMedia(match, run) {
+    const copy = root.cloneNode(true);
+    delete copy.dataset.tourReady;
+    root.replaceWith(copy);
+    const originalMatchMedia = window.matchMedia;
+    let cleanup;
+    try {
+      window.matchMedia = function (query) {
+        const result = originalMatchMedia.call(window, query);
+        if (match(query)) Object.defineProperty(result, "matches", { value: true });
+        return result;
+      };
+      cleanup = initFunctionTour(copy);
+      await sleep(35);
+      await run((selector) => copy.querySelector(selector), copy);
+    } finally {
+      cleanup?.();
+      window.matchMedia = originalMatchMedia;
+      copy.replaceWith(root);
+    }
+  }
+
+  await withMedia((query) => query.includes("orientation: portrait"), async (q) => {
+    assert(q("[data-tour-svg]").getAttribute("viewBox") === "0 0 1080 1920", "Portrait phones must use the 9:16 reel");
+    assert(q("[data-process-art]").childElementCount > 0, "The reel must paint");
+  });
+  results.push({ check: "Portrait reel layout", passed: true });
+
+  await withMedia((query) => query.includes("prefers-reduced-motion"), async (q, stillRoot) => {
     q("[data-tour-begin]").click();
     assert(stillRoot.dataset.tourState === "still", "Reduced motion must use still scenes");
     q("[data-tour-next]").click();
-    assert(stillRoot.dataset.scene === "installation", "Next must advance the still sequence");
+    assert(stillRoot.dataset.scene === TOUR_SCENES[1].id, "Next must advance the still sequence");
     q("[data-tour-previous]").click();
-    assert(stillRoot.dataset.scene === "delivery", "Previous must reverse the still sequence");
+    assert(stillRoot.dataset.scene === TOUR_SCENES[0].id, "Previous must reverse the still sequence");
     for (let i = 0; i < TOUR_SCENES.length; i++) q("[data-tour-next]").click();
     assert(stillRoot.dataset.tourState === "complete", "Still sequence must finish with a readable hold");
-    assert(!q("[data-tour-privacy]").hidden, "Still closing hold needs the privacy statement");
-    results.push({ check: "Reduced motion still scenes", passed: true });
-  } finally {
-    cleanup?.();
-    window.matchMedia = originalMatchMedia;
-    stillRoot.replaceWith(root);
-  }
+  });
+  results.push({ check: "Reduced motion still scenes", passed: true });
   return results;
 }
