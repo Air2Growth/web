@@ -1,15 +1,12 @@
 // One Vite styling pipeline: Tailwind utilities, local fonts and brand tokens.
 import "./styles.css";
-import "./redesign.css";
-import "./solution.css";
-import "./editorial.css";
+import "./site.css";
 import { initLinkAnalytics } from "./analytics.js";
 import { initLanguageLinks } from "./locale-browser.js";
 import "./site.js";
 import "./experience.js";
 // Poster styles remain available when the optional animation chunk cannot load.
 import "./function-tour.css";
-import "./supporters.css";
 
 const cleanupAnalytics = initLinkAnalytics();
 if (import.meta.hot) import.meta.hot.dispose(cleanupAnalytics);

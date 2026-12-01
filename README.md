@@ -140,7 +140,7 @@ Bei reduzierter Bewegung oder ohne Animationsskript bleibt die vollständige
 Liste statisch sichtbar. Änderungen der Bewegungseinstellung und Vite-HMR
 räumen Animation, Beobachter und Ereignisbehandlung auf.
 
-Die gekapselten Layoutregeln liegen in `src/supporters.css`. Die übrigen
+Die gekapselten Layoutregeln liegen in `src/site.css`. Die übrigen
 Startseitenabschnitte werden dadurch nicht verändert.
 
 ## SEO-Verfeinerung (16.10.2026)

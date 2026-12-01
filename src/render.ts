@@ -93,7 +93,7 @@ export async function renderTemplate(shellFile: string): Promise<string> {
 export async function renderShell(shellFile: string, locale: Locale = "de"): Promise<string> {
   let html = localizeHtml(translateHtml(await renderTemplate(shellFile), await loadCatalog(locale)), locale);
   html = html.replaceAll("<!-- @languages -->", languageSwitcher(shellFile, locale));
-  html = html.replace(/<!-- @breadcrumbs( light)? -->/g, (_marker, light) => renderBreadcrumbs(shellFile, locale, Boolean(light)));
+  html = html.replace(/<!-- @breadcrumbs -->/g, () => renderBreadcrumbs(shellFile, locale));
   const seoParts = html.split("<!-- @seo -->");
   if (seoParts.length !== 2) throw new Error(`expected one SEO marker in ${shellFile}`);
   return seoParts[0] + renderSeoTags(shellFile, locale) + seoParts[1];

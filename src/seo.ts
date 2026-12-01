@@ -230,18 +230,11 @@ export function pageBreadcrumbs(shellFile: string, locale: Locale = "de") {
 export function renderBreadcrumbs(
   shellFile: string,
   locale: Locale = "de",
-  light = false,
 ): string {
   const crumbs = pageBreadcrumbs(shellFile, locale);
   if (!crumbs.length) return "";
-  const linkClass = light
-    ? "hover:text-white focus-visible:outline-white"
-    : "hover:text-pine focus-visible:outline-brand";
-  return `<nav data-breadcrumbs aria-label="${locale === "de" ? "Brotkrümelnavigation" : "Breadcrumbs"}" class="text-sm ${light ? "text-white/75" : "text-ink/70"}">
-<ol class="flex flex-wrap items-center gap-x-3 gap-y-1" role="list">
-<li><a href="${crumbs[0].path}" class="inline-flex min-h-11 items-center rounded underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 ${linkClass}">${escapeAttribute(crumbs[0].name)}</a></li>
-<li class="flex items-center gap-3"><span aria-hidden="true">/</span><span aria-current="page">${escapeAttribute(crumbs[1].name)}</span></li>
-</ol></nav>`;
+  return `<nav data-breadcrumbs aria-label="${locale === "de" ? "Brotkrümelnavigation" : "Breadcrumbs"}" class="site-breadcrumb">
+<ol role="list"><li><a href="${crumbs[0].path}">${escapeAttribute(crumbs[0].name)}</a></li><li><span aria-hidden="true">/</span><span aria-current="page">${escapeAttribute(crumbs[1].name)}</span></li></ol></nav>`;
 }
 
 export function renderSeoTags(

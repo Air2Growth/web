@@ -1,21 +1,19 @@
 <a class="fixed left-4 -top-24 z-[2000] rounded-b-lg bg-pine px-5 py-3 font-bold text-white focus-visible:top-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand" href="#inhalt">Zum Inhalt springen</a>
 
-<header data-header class="fixed left-1/2 top-3 z-[1000] w-[calc(100%_-_1.5rem)] max-w-[1169px] -translate-x-1/2 md:top-5 md:w-[calc(100%_-_2.5rem)]">
-    <nav class="site-nav flex items-center justify-between gap-2 sm:gap-4 border px-3 sm:px-4 md:px-6" aria-label="Hauptnavigation">
-        <a class="shrink-0 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand" href="/#top" aria-label="Air2Growth – zum Seitenanfang"><span class="flex h-12 w-[108px] items-center justify-center overflow-hidden"><img src="/img/logo.svg" alt="Air2Growth" width="1006" height="715" decoding="async" class="h-[80px] w-[113px] max-w-none object-contain"></span></a>
-        <div class="hidden items-center gap-1 xl:flex">
-            <a data-section-link href="/loesung" class="rounded-lg px-3 py-3 text-sm text-ink transition-colors hover:bg-mist hover:text-pine aria-[current]:bg-mist aria-[current]:text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none">Lösung</a>
-            <a data-section-link href="/function" class="rounded-lg px-3 py-3 text-sm text-ink transition-colors hover:bg-mist aria-[current]:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none">So funktioniert’s</a>
-            <a data-section-link href="/meilensteine" class="rounded-lg px-3 py-3 text-sm text-ink transition-colors hover:bg-mist aria-[current]:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none">Meilensteine</a>
-            <a data-section-link href="/vision" class="rounded-lg px-3 py-3 text-sm text-ink transition-colors hover:bg-mist aria-[current]:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none">Vision</a>
-            <a data-section-link href="/ueber-uns" class="rounded-lg px-3 py-3 text-sm text-ink transition-colors hover:bg-mist aria-[current]:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none">Über uns</a>
+<header data-header class="site-header">
+    <nav class="site-nav" aria-label="Hauptnavigation">
+        <a class="site-nav-logo" href="/#top" aria-label="Air2Growth – zum Seitenanfang"><img src="/img/logo.svg" alt="Air2Growth" width="1006" height="715" decoding="async"></a>
+        <div class="site-nav-links">
+            <a data-section-link href="/loesung">Lösung</a>
+            <a data-section-link href="/function">So funktioniert’s</a>
+            <a data-section-link href="/meilensteine">Meilensteine</a>
+            <a data-section-link href="/vision">Vision</a>
+            <a data-section-link href="/ueber-uns">Über uns</a>
         </div>
-        <div class="ml-auto flex shrink-0 items-center gap-2 md:gap-3">
-            <div class="hidden xl:block">
-                <!-- @languages -->
-            </div>
-            <a class="hidden min-h-11 items-center justify-center rounded-lg bg-pine px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-leaf focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none xl:inline-flex" href="/#kontakt">Ins Gespräch kommen</a>
-            <button type="button" id="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen" class="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2 text-sm text-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand xl:hidden" data-umami-event="menu-open"><svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 4h20M1 13h20"/></svg></button>
+        <div class="site-nav-end">
+            <!-- @languages -->
+            <a class="site-button site-button-sm" href="/#kontakt">Ins Gespräch kommen</a>
+            <button type="button" id="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Menü öffnen" class="site-nav-toggle" data-umami-event="menu-open"><svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 4h20M1 13h20"/></svg></button>
         </div>
     </nav>
 </header>
@@ -26,21 +24,21 @@
         <!-- @languages -->
     </nav>
 </noscript>
-<div id="mobile-menu" data-mobile-menu role="dialog" aria-modal="true" aria-label="Hauptmenü" aria-hidden="true" inert class="fixed inset-0 z-[1500] hidden flex h-[100dvh] flex-col overflow-y-auto overscroll-contain bg-mist text-pine xl:hidden">
-    <div class="flex h-20 shrink-0 sm:h-24 items-center justify-between px-6">
-        <a href="/#top" class="rounded font-serif text-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">Air2Growth</a>
-        <button type="button" data-nav-close aria-label="Menü schließen" class="flex h-12 w-12 items-center justify-center rounded-full border border-pine/20 transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none" data-umami-event="menu-close"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></button>
+<div id="mobile-menu" data-mobile-menu role="dialog" aria-modal="true" aria-label="Hauptmenü" aria-hidden="true" inert class="mobile-menu hidden">
+    <div class="mobile-menu-top">
+        <a class="mobile-menu-logo" href="/#top" aria-label="Air2Growth – zum Seitenanfang"><img src="/img/logo.svg" alt="Air2Growth" width="1006" height="715" decoding="async"></a>
+        <button type="button" data-nav-close aria-label="Menü schließen" class="mobile-menu-close" data-umami-event="menu-close"><svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></button>
     </div>
-    <nav aria-label="Mobiles Menü" class="flex flex-1 flex-col justify-center gap-1 px-6 py-4 sm:px-7 sm:py-8 [&_a]:rounded-lg [&_a]:py-3 sm:[&_a]:py-4 [&_a]:font-serif [&_a]:text-[clamp(1.8rem,7vw,2.8rem)] [&_a]:leading-tight [&_a]:transition-colors hover:[&_a]:text-leaf focus-visible:[&_a]:outline-2 focus-visible:[&_a]:outline-offset-4 focus-visible:[&_a]:outline-leaf motion-reduce:[&_a]:transition-none">
-        <a href="/loesung" data-section-link data-nav-link class="aria-[current=page]:text-leaf">Unsere Lösung</a>
+    <nav aria-label="Mobiles Menü" class="mobile-menu-links">
+        <a href="/loesung" data-section-link data-nav-link>Unsere Lösung</a>
         <a href="/function" data-nav-link>So funktioniert’s</a>
-        <a href="/meilensteine" data-section-link data-nav-link class="aria-[current=page]:text-leaf">Unsere Meilensteine</a>
-        <a href="/vision" data-section-link data-nav-link class="aria-[current=page]:text-leaf">Unsere Vision</a>
-        <a href="/ueber-uns" data-section-link data-nav-link class="aria-[current=page]:text-leaf">Das Team</a>
-        <a href="/#kontakt" data-nav-link>Ins Gespräch kommen</a>
+        <a href="/meilensteine" data-section-link data-nav-link>Unsere Meilensteine</a>
+        <a href="/vision" data-section-link data-nav-link>Unsere Vision</a>
+        <a href="/ueber-uns" data-section-link data-nav-link>Das Team</a>
+        <a href="/#kontakt" data-nav-link class="site-button">Ins Gespräch kommen</a>
     </nav>
-    <div class="flex items-center justify-between gap-4 border-t border-pine/15 px-6 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-7 sm:py-6">
-        <p class="text-sm">Von der Luft auf Ihr Feld.</p>
+    <div class="mobile-menu-bottom">
+        <p>Von der Luft auf Ihr Feld.</p>
         <!-- @languages -->
     </div>
 </div>
