@@ -189,7 +189,7 @@ import { scheduleHeroVideo } from './hero-loading.js';
     .split(/\s+/)
     .filter(Boolean);
   if (playlist.length === 0) {
-    playlist = ['video/1.mp4', 'video/2.mp4', 'video/3.mp4', 'video/4.mp4'];
+    playlist = ['/video/1.mp4', '/video/2.mp4', '/video/3.mp4', '/video/4.mp4'];
   }
 
   // Ein-Video-Fallback (sollte nicht vorkommen, robust halten).

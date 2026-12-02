@@ -1,0 +1,8 @@
+AuthType None
+Require all granted
+Satisfy Any
+# /en is the English home page (en.html); the folder en/ holds the other English pages.
+# DirectorySlash Off keeps /en from being redirected to the empty folder /en/.
+DirectorySlash Off
+RewriteEngine On
+RewriteRule ^en/?$ /en.html [L]
