@@ -221,7 +221,7 @@ describe("crawlable production pages", () => {
       }
     }
     expect(images.has("/img/logo.svg")).toBe(true);
-    expect(images.has("/img/team-photo.webp")).toBe(true);
+    expect(images.has("/img/team-group.webp")).toBe(true);
     for (const image of images) {
       const response = await fetch(baseUrl + image);
       expect(response.status, image).toBe(200);
