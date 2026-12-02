@@ -562,3 +562,10 @@ html { scroll-padding-top: 6rem; }
 @media (max-width: 900px) { .solution-diagram-labels { font-size: 28px; } }
 /* "Datenschutzerklärung" is longer than the page-title measure; keep it whole or hyphenate it. */
 .legal-page .page-intro h1 { max-width: none; font-size: clamp(2rem, 5.6vw, 4rem); hyphens: auto; }
+/* Supporters: the arrows scroll the row, so it stays scrollable (and keyboard focusable) without a visible bar. */
+.supporter-viewport { overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+.supporter-viewport::-webkit-scrollbar { display: none; }
+.supporter-list { min-width: 100%; }
+.supporter-list > li { scroll-snap-align: start; }
+.supporter-controls button:hover:enabled { background: var(--mist); }
+.site-supporters :is(button, a, summary, [data-logo-viewport]):focus-visible { outline-offset: 4px; }
