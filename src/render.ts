@@ -44,6 +44,7 @@ export const MANIFEST: Record<string, string> = {
   problem: "partials/problem.html",
   solution: "partials/solution.html",
   benefits: "partials/benefits.html",
+  status: "partials/status.html",
   process: "partials/process.html",
   faq: "partials/faq.html",
   milestones: "partials/milestones.html",
