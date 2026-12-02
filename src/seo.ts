@@ -23,7 +23,7 @@ export const SEO_PAGES: Record<string, PageSeo> = {
     aliases: ["/ueber-uns.html", "/ueber-uns/"],
     title: "Über uns: das Team hinter Air2Growth",
     description:
-      "Lernen Sie das Air2Growth-Gründerteam aus München kennen: die Menschen, ihre Aufgaben in Forschung, Entwicklung, Finanzen, Marketing und Vertrieb sowie direkte Kontaktmöglichkeiten.",
+      "Das Air2Growth-Gründerteam aus München: die Menschen hinter dem System, ihre Aufgaben in Forschung, Entwicklung, Finanzen, Marketing und Vertrieb.",
   },
   "vision.html": {
     breadcrumbLabel: "Vision",
@@ -55,7 +55,7 @@ export const SEO_PAGES: Record<string, PageSeo> = {
     aliases: ["/function.html", "/function/"],
     title: "Von CO₂ zu Flüssigdünger: die Funktionsweise | Air2Growth",
     description:
-      "Wie soll aus CO₂ und Mikroalgen Flüssigdünger entstehen? Die illustrierte Air2Growth-Tour zeigt das geplante System im Gewächshaus, vom Algenwachstum bis zur Düngung.",
+      "Wie soll aus CO₂ und Mikroalgen Flüssigdünger entstehen? Die Air2Growth-Animation zeigt das geplante System im Gewächshaus, vom CO₂ bis zur Düngung.",
   },
   "index.html": {
     breadcrumbLabel: "Startseite",
@@ -63,7 +63,7 @@ export const SEO_PAGES: Record<string, PageSeo> = {
     aliases: ["/index.html", "/index"],
     title: "Bio-Flüssigdünger aus CO₂ für Ihren Hof | Air2Growth",
     description:
-      "Bio-Flüssigdünger aus CO₂ und Mikroalgen direkt auf dem Hof: Entdecken Sie das System in Entwicklung, das Münchner Air2Growth-Team und Möglichkeiten zum Austausch.",
+      "Bio-Flüssigdünger aus CO₂ und Mikroalgen direkt auf dem Hof: das System in Entwicklung, das Münchner Air2Growth-Team und Möglichkeiten zum Austausch.",
   },
   "impressum.html": {
     breadcrumbLabel: "Impressum",
@@ -79,7 +79,7 @@ export const SEO_PAGES: Record<string, PageSeo> = {
     aliases: ["/datenschutz.html", "/datenschutz/"],
     title: "Datenschutzerklärung | Air2Growth",
     description:
-      "Informationen zum Datenschutz bei Air2Growth: Nutzung der Website, Verarbeitung personenbezogener Daten bei Kontaktanfragen und Ihre Rechte als betroffene Person.",
+      "Datenschutz bei Air2Growth: Nutzung der Website, Verarbeitung personenbezogener Daten bei Kontaktanfragen und Ihre Rechte als betroffene Person.",
   },
   "ar.html": {
     breadcrumbLabel: "AR-Modell",
@@ -105,7 +105,7 @@ const ENGLISH_SEO: Record<
     breadcrumbLabel: "Solution",
     title: "On-farm fertiliser from CO₂ and microalgae | Air2Growth",
     description:
-      "Explore the modular Air2Growth system in development: CO₂ capture and microalgae for on-farm liquid fertiliser production, proposed benefits and practical FAQs.",
+      "Explore the modular Air2Growth system in development: CO₂ capture and microalgae for on-farm liquid fertiliser, proposed benefits and practical FAQs.",
   },
   "function.html": {
     breadcrumbLabel: "How it works",

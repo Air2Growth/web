@@ -28,7 +28,7 @@ This directory contains the reusable HTML fragments composed into the route shel
 ## Side Effects
 
 - [head-assets.html](./head-assets.html):2-6 causes each rendered route to request icon assets, execute `/src/main.ts` as a module, and load `/assets/htmx.min.js` deferred.
-- Head variants preload page-specific assets (`hero.webp`, `teamphoto.jpg`, or `solution-system.svg`) ([head.html](./head.html):5; [head-about.html](./head-about.html):5; [head-solution.html](./head-solution.html):5).
+- Head variants preload page-specific assets (`hero.webp`, `teamphoto_2.webp`, or `solution-system.svg`) ([head.html](./head.html):5; [head-about.html](./head-about.html):5; [head-solution.html](./head-solution.html):5).
 - [hero.html](./hero.html):3-5 references hero image/video resources and exposes the playback/state targets consumed by runtime code; authored videos are muted, inline, and `preload="none"`.
 - Navigation and contact fragments emit route/hash anchors, `mailto:` links, and external LinkedIn/source links ([nav.html](./nav.html):7-11,17,25,35-40; [contact.html](./contact.html):6,11; [solution-contact.html](./solution-contact.html):4; [footer.html](./footer.html):4,9).
 - [about-page.html](./about-page.html):27-68 loads the four named team portraits with intrinsic dimensions and lazy decoding, while retaining direct email and LinkedIn links for each person.
